@@ -817,6 +817,76 @@ function paletaNochebuena(nombre: string, id: string, gris: Anclas) {
   return paleta(nombre, id, gris, { accent: '#3fae7f', danger: '#b83b42', success: '#a3cf6e', warning: '#e3b76a', pro: '#8aa4e6' })
 }
 
+// Los mensajes de Neón nocturno, con los colores de cada tema. Los de la persona van en un
+// rótulo oscuro con el borde de tubo de neón: tres trazos transparentes hacen el resplandor.
+// Las respuestas, en un panel con una pista de circuito a la izquierda, que se repite a lo
+// alto entre dos conectores y lleva un nodo encendido en medio. Los fondos van opacos del
+// todo: el neón es tan claro como las letras, así que la aplicación pinta el color de fondo
+// otra vez debajo de las palabras.
+const ROTULO = 'M16 6H80A10 10 0 0 1 90 16V80A10 10 0 0 1 80 90H16A10 10 0 0 1 6 80V16A10 10 0 0 1 16 6Z'
+const PISTA = 'M9 11.5V24L4.5 28.5V38L9 42.5V53.5L13.5 58V67.5L9 72V84.5'
+type Neon = { tubo: Hex; otro: Hex; pista: Hex; rotulo: Hex; letra: Hex; panel: Hex; banda: Hex; fila: Hex; texto: Hex }
+function estiloNeon(n: Neon): ThemeStyle {
+  return {
+    Heading: { color: n.tubo, fontFamily: ['sans'], fontWeight: 'semibold', letterSpacing: 0.6 },
+    UserMessage: {
+      color: n.letra,
+      backgroundColor: n.rotulo,
+      fill: {
+        vector: {
+          viewBox: 96,
+          slice: [20, 20, 20, 20],
+          paths: [
+            { d: ROTULO, color: n.rotulo },
+            { d: ROTULO, strokeWidth: 11, color: `${n.tubo}14` },
+            { d: ROTULO, strokeWidth: 7, color: `${n.tubo}24` },
+            { d: ROTULO, strokeWidth: 4, color: `${n.tubo}48` },
+            { d: ROTULO, strokeWidth: 2, color: n.tubo },
+            { d: ROTULO, strokeWidth: 0.7, color: '#ffffff' },
+          ],
+        },
+      },
+      paddingY: 17,
+      paddingX: 24,
+    },
+    AssistantMessage: {
+      backgroundColor: n.panel,
+      fill: {
+        vector: {
+          viewBox: 96,
+          slice: [18, 8, 18, 19],
+          repeat: true,
+          paths: [
+            { d: 'M0 0H96V96H0Z', color: n.panel },
+            { d: 'M0 0H18V96H0Z', color: n.banda },
+            { d: 'M18 0H19V96H18ZM13 25H14V37H13ZM4 59H5V71H4Z', color: n.pista },
+            { d: PISTA, strokeWidth: 1.4, color: n.pista },
+            { d: 'M4.5 29V37.6M13.5 58.4V67', strokeWidth: 4, color: `${n.tubo}38` },
+            { d: 'M4.5 29V37.6M13.5 58.4V67', strokeWidth: 1.5, color: n.tubo },
+            { d: [[13.5, 24], [13.5, 38], [4.5, 58], [4.5, 72]].map(([x, y]) => punto(x!, y!, 1.7)).join(''), color: n.otro },
+            { d: punto(9, 48, 5.4), color: `${n.tubo}38` },
+            { d: punto(9, 48, 2.6), color: n.tubo },
+            { d: punto(9, 48, 1.1), color: '#ffffff' },
+            { d: punto(9, 8, 3.4) + punto(9, 88, 3.4), strokeWidth: 1.5, color: n.tubo },
+            { d: punto(9, 8, 1.2) + punto(9, 88, 1.2), color: n.otro },
+          ],
+        },
+      },
+      paddingY: 10,
+      paddingLeft: 33,
+      paddingRight: 16,
+    },
+    ToolUse: { color: n.texto, backgroundColor: n.fila, borderColor: n.pista, radius: 4, paddingX: 10 },
+  }
+}
+const NEON_MARINO = { otro: '#ffc857', pista: '#3a4d86', panel: '#080d1f', banda: '#0d1430', fila: '#0d1430', texto: '#a3b3da' } as const
+const ESTILO_CIRCUITO = estiloNeon({ ...NEON_MARINO, tubo: '#52e4ff', rotulo: '#0a1a30', letra: '#e6f9ff' })
+const ESTILO_CONSTELACION = estiloNeon({ ...NEON_MARINO, tubo: '#c9a4ff', rotulo: '#171233', letra: '#f3ecff' })
+const ESTILO_HORIZONTE = estiloNeon({
+  tubo: '#e879f9', otro: '#ffc857', pista: '#5a3d80', rotulo: '#200e2e', letra: '#ffecfc',
+  panel: '#0b0918', banda: '#17122d', fila: '#17122d', texto: '#c4b5e0',
+})
+
 // --- La tabla ---------------------------------------------------------------------
 
 const NEON_GIT: Git = { added: '#2fb86c', removed: '#ff6f8e', modified: '#ffc857', merged: '#c9a4ff' }
@@ -856,15 +926,15 @@ export const TEMAS: Tema[] = [
   nuevoTema('circuito', 'Circuito', 'Neón nocturno', '#0d1430', 'Circuito: impulsos de luz recorren las pistas.',
     paleta('Circuito', 'circuito', ['#060a18', '#0a1126', '#0d1430', '#131c40', '#e4ecff', '#a3b3da', '#8090c0'],
       { accent: '#52e4ff', danger: '#ff5f6d', success: '#7ff5a8', warning: '#ffc857', pro: '#c9a4ff' }, NEON_GIT),
-    CIRCUITO, M_CIRCUITO),
+    CIRCUITO, M_CIRCUITO, ESTILO_CIRCUITO),
   nuevoTema('horizonte', 'Horizonte', 'Neón nocturno', '#0c081e', 'Horizonte: la cuadrícula avanza hacia ti bajo el sol.',
     paleta('Horizonte', 'horizonte', ['#07060f', '#0c0a19', '#110d22', '#17122d', '#f3eaff', '#c4b5e0', '#9a8cc0'],
       { accent: '#e879f9', danger: '#ff5f6d', success: '#7ff5a8', warning: '#ffc857', pro: '#52e4ff' }),
-    HORIZONTE, M_HORIZONTE),
+    HORIZONTE, M_HORIZONTE, ESTILO_HORIZONTE),
   nuevoTema('constelacion', 'Constelación', 'Neón nocturno', '#0d1430', 'Constelación: señales que viajan entre los nodos.',
     paleta('Constelación', 'constelacion', ['#060a18', '#0a1126', '#0d1430', '#131c40', '#e4ecff', '#a3b3da', '#8090c0'],
       { accent: '#c9a4ff', danger: '#ff5f6d', success: '#7ff5a8', warning: '#ffc857', pro: '#52e4ff' }),
-    CONSTELACION, M_CONSTELACION),
+    CONSTELACION, M_CONSTELACION, ESTILO_CONSTELACION),
   nuevoTema('boreal', 'Boreal', 'Aurora', '#04121c', 'Boreal: cortinas verdes que ondulan sobre las montañas.',
     paleta('Boreal', 'boreal', ['#020812', '#061019', '#081723', '#0c1e2c', '#e6f7f1', '#a9cfc4', '#7fa79c'],
       { accent: '#5eead4', danger: '#ff5f6d', success: '#a3e635', warning: '#ffc857', pro: '#a78bfa' }),
