@@ -627,6 +627,75 @@ const ESTILO_KEMET: ThemeStyle = {
   ToolUse: { color: '#c7b896', backgroundColor: '#141d27', borderColor: '#4a4029', radius: 2, paddingX: 10 },
 }
 
+// Los mensajes de Nochebuena. Los de la persona van en papel de regalo oscuro, para que se lean
+// los enlaces, que la aplicación pinta claros, con un pespunte y una cinta roja con su lazo. Las respuestas, en un panel con una
+// guirnalda de luces a la izquierda, que baja de una estrella y acaba en una bola. El panel
+// es verde abeto en Abeto y azul noche en Aldea y Trineo, y va opaco del todo: las luces son
+// claras como las letras, así que la aplicación pinta el color de fondo otra vez debajo de
+// las palabras, y con un panel transparente se vería el parche.
+const punto = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`
+const LUCES = ([['#f1c88b', 12.8, 26], ['#d9535a', 5.2, 48], ['#edf2ee', 12.8, 70]] as const).flatMap(([color, x, y]) => [
+  { d: punto(x, y, 4.6), color: `${color}38` as const },
+  { d: punto(x, y, 2.3), color },
+])
+const PESPUNTE = [...Array(9)].map((_, i) => (i < 7 ? `M${33.5 + 8 * i} 5h5M${33.5 + 8 * i} 91h5` : '') + `M91 ${13.5 + 8 * i}v5`).join('')
+type Hex = `#${string}`
+function estiloNochebuena(panel: Hex, fila: Hex, borde: Hex, texto: Hex): ThemeStyle {
+  return {
+    Heading: { fontFamily: ['serif'], fontWeight: 'semibold', letterSpacing: 0.3 },
+    UserMessage: {
+      color: '#f6ead6',
+      backgroundColor: '#432e20',
+      fill: {
+        vector: {
+          viewBox: 96,
+          slice: [28, 16, 12, 32],
+          repeat: true,
+          paths: [
+            { d: 'M6 1H90L95 6V90L90 95H6L1 90V6Z', color: '#432e20' },
+            { d: PESPUNTE, strokeWidth: 1.2, color: '#9a7040' },
+            { d: 'M12 1H20V95H12Z', color: '#b83b42' },
+            { d: 'M13.4 1H14.4V95H13.4ZM17.6 1H18.6V95H17.6Z', color: '#c9565c' },
+            { d: 'M15 16L7.5 25.5L11.5 25L12.5 27.5L18 17Z', color: '#a5323a' },
+            { d: 'M17 16L24.5 25.5L20.5 25L19.5 27.5L14 17Z', color: '#a5323a' },
+            { d: 'M16 16C11 7 2.6 6 3 12C3.4 18 10 18.4 16 16Z', color: '#c8474e' },
+            { d: 'M16 16C21 7 29.4 6 29 12C28.6 18 22 18.4 16 16Z', color: '#c8474e' },
+            { d: 'M13.4 12.8H18.6V18.6H13.4Z', color: '#8f2a33' },
+          ],
+        },
+      },
+      paddingY: 12,
+      paddingLeft: 38,
+      paddingRight: 20,
+    },
+    AssistantMessage: {
+      backgroundColor: panel,
+      fill: {
+        vector: {
+          viewBox: 96,
+          slice: [16, 8, 16, 20],
+          repeat: true,
+          paths: [
+            { d: 'M0 0H96V96H0Z', color: panel },
+            { d: 'M9 12V16C9 21 12.8 21 12.8 26C12.8 36 5.2 38 5.2 48C5.2 58 12.8 60 12.8 70C12.8 75 9 75 9 80V84', strokeWidth: 1.2, color: '#3f7d62' },
+            ...LUCES,
+            { d: 'M9 2L10.4 6.1L14.7 6.1L11.3 8.7L12.5 12.9L9 10.4L5.5 12.9L6.7 8.7L3.3 6.1L7.6 6.1Z', color: '#e3b76a' },
+            { d: 'M7.6 82H10.4V84.4H7.6Z', color: '#e3b76a' },
+            { d: punto(9, 88.4, 4.4), color: '#b83b42' },
+            { d: punto(7.6, 87, 1.2), color: '#e08a8e' },
+          ],
+        },
+      },
+      paddingY: 10,
+      paddingLeft: 30,
+      paddingRight: 16,
+    },
+    ToolUse: { color: texto, backgroundColor: fila, borderColor: borde, radius: 2, paddingX: 10 },
+  }
+}
+const ESTILO_ABETO = estiloNochebuena('#10211b', '#172c25', '#2d5345', '#bccbc3')
+const ESTILO_NOCHE = estiloNochebuena('#101a2b', '#172439', '#35496b', '#bac4d0')
+
 // La paleta de Nochebuena, solo de noche, con el texto blanco nieve: el gris va teñido de
 // verde abeto en Abeto y de azul noche en Aldea y Trineo. El acento es el verde abeto; el
 // aviso, el oro cálido de la estrella; el peligro, el rojo navideño; el éxito, un verde
@@ -737,11 +806,11 @@ export const TEMAS: Tema[] = [
   nuevoTema('jeroglificos', 'Jeroglíficos', 'Kemet', '#17130e', 'Jeroglíficos: una sala de columnas grabadas, con un haz de sol.',
     paletaKemet('Jeroglíficos', 'jeroglificos'), JEROGLIFICOS, M_JEROGLIFICOS, ESTILO_KEMET),
   nuevoTema('abeto', 'Abeto', 'Nochebuena', '#10211b', 'Abeto: un árbol de Navidad con sus luces, su estrella y los regalos en la nieve.',
-    paletaNochebuena('Abeto', 'abeto', GRIS_ABETO), ABETO, M_ABETO),
+    paletaNochebuena('Abeto', 'abeto', GRIS_ABETO), ABETO, M_ABETO, ESTILO_ABETO),
   nuevoTema('aldea', 'Aldea', 'Nochebuena', '#111d30', 'Aldea: un pueblo nevado de casas de madera, con humo en las chimeneas.',
-    paletaNochebuena('Aldea', 'aldea', GRIS_NOCHE), ALDEA, M_ALDEA),
+    paletaNochebuena('Aldea', 'aldea', GRIS_NOCHE), ALDEA, M_ALDEA, ESTILO_NOCHE),
   nuevoTema('trineo', 'Trineo', 'Nochebuena', '#0f1a2c', 'Trineo: Papá Noel y sus renos cruzan la luna.',
-    paletaNochebuena('Trineo', 'trineo', GRIS_NOCHE), TRINEO, M_TRINEO),
+    paletaNochebuena('Trineo', 'trineo', GRIS_NOCHE), TRINEO, M_TRINEO, ESTILO_NOCHE),
 ]
 
 /** El tema por su nombre, con o sin tildes y en mayúsculas o minúsculas. */
