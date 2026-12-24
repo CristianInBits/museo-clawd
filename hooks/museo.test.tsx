@@ -111,17 +111,14 @@ test('al empezar vuelve a poner el tema guardado: Ronin, solo de noche y con su 
   expect(m.puestos[0]?.backdrop).toEqual({ scene: 'ronin-v5', glass: { blur: 12, opacity: 0.3, tint: '#140e10' } })
 })
 
-test('los temas de Neón nocturno, Aurora, Bushidō, Valhalla, Olimpo, Esparta, Kemet y Nochebuena llevan su estilo de mensajes, y los demás no', async ($, on) => {
+test('todos los temas llevan su estilo de mensajes', async ($, on) => {
   const m = motor(on)
 
-  const conEstilo = ['circuito', 'horizonte', 'constelacion', 'boreal', 'austral', 'bruma', 'ronin', 'katana', 'fortaleza', 'drakkar', 'jarl', 'yggdrasil', 'thor', 'santuario', 'zeus', 'oraculo', 'hoplita', 'falange', 'termopilas', 'faraon', 'anubis', 'jeroglificos', 'abeto', 'aldea', 'trineo']
-  for (const id of [...conEstilo, 'anillos']) {
-    await tema($, id)
+  for (const t of TEMAS) {
+    await tema($, t.id)
   }
 
-  expect(m.puestos.slice(0, conEstilo.length).map(p => Object.keys(p.style ?? {}))).toEqual(Array(conEstilo.length).fill(['Heading', 'UserMessage', 'AssistantMessage', 'ToolUse']))
-  expect(m.puestos[conEstilo.length]?.style).toBeUndefined()
-  expect(TEMAS.filter(t => t.estilo !== undefined).map(t => t.id)).toEqual(conEstilo)
+  expect(m.puestos.map(p => Object.keys(p.style ?? {}))).toEqual(TEMAS.map(() => ['Heading', 'UserMessage', 'AssistantMessage', 'ToolUse']))
 })
 
 test('si la aplicación rechaza el estilo, el tema se pone sin él', async ($, on) => {

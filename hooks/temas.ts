@@ -961,6 +961,79 @@ const ESTILO_BRUMA = estiloAurora({
   panel: '#081428', fila: '#0d1d38', borde: '#2a4a70', texto: '#a8bfd6',
 })
 
+// Los mensajes de Espacio profundo, con los colores de cada tema. Los de la persona van en una
+// placa de nave de metal negro cálido, con dos esquinas cortadas, un filo de luz que se afina
+// por arriba y por la izquierda, y un piloto encendido. Las respuestas, en un panel casi negro
+// con una estrella arriba a la izquierda y, por su eje, tres planetas en sus órbitas, que se
+// repiten a lo alto. El del anillo va centrado, y así una respuesta de una línea enseña uno
+// entero. Los fondos van opacos del todo, porque la luz es tan clara como las letras.
+const PLACA = 'M14 1.5H91A3.5 3.5 0 0 1 94.5 5V82L82 94.5H5A3.5 3.5 0 0 1 1.5 91V14Z'
+const orbita = (y: number) => `M2 ${y - 2.4}Q9 ${y + 2.4} 16 ${y - 2.4}`
+const sombra = (y: number, r: number) => `M${9 - r} ${y}a${r} ${r} 0 0 0 ${2 * r} 0Z`
+type Astros = { luz: Hex; cerca: Hex; anillado: Hex; lejos: Hex }
+function estiloEspacio(a: Astros): ThemeStyle {
+  return {
+    Heading: { color: a.luz, fontFamily: ['sans'], fontWeight: 'semibold', letterSpacing: 0.8 },
+    UserMessage: {
+      color: '#f6f0e6',
+      backgroundColor: '#1d1915',
+      fill: {
+        vector: {
+          viewBox: 96,
+          slice: [20, 20, 20, 20],
+          paths: [
+            { d: PLACA, color: '#1d1915' },
+            { d: 'M14 6H90V80L80 90H6V16Z', strokeWidth: 0.8, color: '#322b23' },
+            { d: PLACA, strokeWidth: 1.2, color: '#6e5a3c' },
+            { d: 'M1.5 80V14L14 1.5H80', strokeWidth: 6, color: `${a.luz}20` },
+            { d: 'M0.8 80L0.6 13.6L13.6 0.6L80 0.8V2L14.4 3L3 14.4L2 80Z', color: a.luz },
+            { d: punto(88, 8.5, 3.6), color: `${a.luz}38` },
+            { d: punto(88, 8.5, 1.5), color: a.luz },
+            { d: 'M9 86.5H11V88H9ZM13 86.5H15V88H13ZM17 86.5H19V88H17Z', color: '#6e5a3c' },
+          ],
+        },
+      },
+      paddingY: 14,
+      paddingX: 24,
+    },
+    AssistantMessage: {
+      backgroundColor: '#08080b',
+      fill: {
+        vector: {
+          viewBox: 96,
+          slice: [18, 8, 18, 19],
+          repeat: true,
+          paths: [
+            { d: 'M0 0H96V96H0Z', color: '#08080b' },
+            { d: 'M18 0H18.8V96H18Z', color: '#2c2822' },
+            { d: 'M8.7 12H9.3V86H8.7Z', color: '#4a4236' },
+            { d: orbita(28) + orbita(48) + orbita(68), strokeWidth: 0.7, color: '#6b6050' },
+            { d: [[3.5, 21], [14.5, 36], [4, 40], [14, 58], [3.2, 62], [14.8, 75], [4, 84], [14.5, 90]].map(([x, y]) => punto(x!, y!, 0.55)).join(''), color: '#bcd0ffa0' },
+            { d: punto(9, 28, 2.3), color: a.cerca },
+            { d: 'M2.46 49.87A6.8 1.9 -16 0 1 15.54 46.13', strokeWidth: 1, color: '#8d7d63' },
+            { d: punto(9, 48, 4.2), color: a.anillado },
+            { d: punto(9, 68, 2.9), color: a.lejos },
+            { d: sombra(28, 2.3) + sombra(48, 4.2) + sombra(68, 2.9), color: '#00000078' },
+            { d: 'M2.46 49.87A6.8 1.9 -16 0 0 15.54 46.13', strokeWidth: 1.1, color: '#f0dcb4' },
+            { d: punto(9, 8, 7), color: `${a.luz}20` },
+            { d: punto(9, 8, 4.6), color: `${a.luz}48` },
+            { d: punto(9, 8, 2.8), color: a.luz },
+            { d: punto(9, 8, 1.4), color: '#ffffff' },
+            { d: punto(9, 87.5, 1.5), color: '#948c80' },
+          ],
+        },
+      },
+      paddingY: 10,
+      paddingLeft: 33,
+      paddingRight: 16,
+    },
+    ToolUse: { color: '#c4bcae', backgroundColor: '#111118', borderColor: '#4a4032', radius: 2, paddingX: 10 },
+  }
+}
+const ESTILO_SINGULARIDAD = estiloEspacio({ luz: '#ffcf8a', cerca: '#8fb8ff', anillado: '#ff9a4a', lejos: '#d8bf96' })
+const ESTILO_ANILLOS = estiloEspacio({ luz: '#f3e2c0', cerca: '#8fb8ff', anillado: '#d8bf96', lejos: '#c98a5e' })
+const ESTILO_TESELADO = estiloEspacio({ luz: '#ffb866', cerca: '#ffe2b8', anillado: '#ff9a4a', lejos: '#a88f6c' })
+
 // --- La tabla ---------------------------------------------------------------------
 
 const NEON_GIT: Git = { added: '#2fb86c', removed: '#ff6f8e', modified: '#ffc857', merged: '#c9a4ff' }
@@ -1028,11 +1101,11 @@ export const TEMAS: Tema[] = [
   nuevoTema('fortaleza', 'Fortaleza', 'Bushidō', '#101116', 'Fortaleza: un castillo sobre la colina, entre niebla y luna.',
     paletaBushido('Fortaleza', 'fortaleza'), FORTALEZA, M_FORTALEZA, ESTILO_BUSHIDO),
   nuevoTema('singularidad', 'Singularidad', 'Espacio profundo', '#0a0806', 'Singularidad: la luz se curva alrededor de un agujero negro.',
-    paletaEspacio('Singularidad', 'singularidad'), SINGULARIDAD, M_SINGULARIDAD),
+    paletaEspacio('Singularidad', 'singularidad'), SINGULARIDAD, M_SINGULARIDAD, ESTILO_SINGULARIDAD),
   nuevoTema('anillos', 'Anillos', 'Espacio profundo', '#07090f', 'Anillos: un gigante de gas iluminado de lado por una estrella lejana.',
-    paletaEspacio('Anillos', 'anillos'), ANILLOS, M_ANILLOS),
+    paletaEspacio('Anillos', 'anillos'), ANILLOS, M_ANILLOS, ESTILO_ANILLOS),
   nuevoTema('teselado', 'Teselado', 'Espacio profundo', '#0b0805', 'Teselado: marcos de luz que se pierden en la distancia.',
-    paletaEspacio('Teselado', 'teselado'), TESELADO, M_TESELADO),
+    paletaEspacio('Teselado', 'teselado'), TESELADO, M_TESELADO, ESTILO_TESELADO),
   nuevoTema('drakkar', 'Drakkar', 'Valhalla', '#0f1a24', 'Drakkar: un barco vikingo que se mece entre los fiordos.',
     paletaValhalla('Drakkar', 'drakkar'), DRAKKAR, M_DRAKKAR, ESTILO_VALHALLA),
   nuevoTema('jarl', 'Jarl', 'Valhalla', '#111a23', 'Jarl: un guerrero nórdico en la cresta nevada, junto a su piedra rúnica.',
