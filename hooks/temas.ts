@@ -620,6 +620,66 @@ function paletaEsparta(nombre: string, id: string) {
     { accent: '#c99a5e', danger: '#d9564d', success: '#8fc0a0', warning: '#d2d46a', pro: '#8ea7c9' })
 }
 
+// Un disco como trazado, para los remaches, los escudos y las luces.
+const punto = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`
+
+// Los mensajes de Esparta. Los de la persona van en una placa de bronce oscuro con un marco
+// y tres remaches en cada esquina. Las respuestas, en un panel negro carbón casi opaco con
+// una lanza a la izquierda: la punta arriba, el regatón abajo y, por el asta, una fila de
+// escudos rojos que se repite a lo alto. El escudo del medio va centrado, y así una respuesta
+// de una línea enseña uno entero.
+const REMACHES = [[4.7, 4.7], [14, 4.7], [4.7, 14]].flatMap(([x, y]) => [[x!, y!], [96 - x!, y!], [x!, 96 - y!], [96 - x!, 96 - y!]])
+const discos = (r: number) => [28, 48, 68].map(y => punto(8.5, y, r)).join('')
+const ESTILO_ESPARTA: ThemeStyle = {
+  Heading: { fontFamily: ['sans'], fontWeight: 'bold', letterSpacing: 1.2 },
+  UserMessage: {
+    color: '#f3e9d6',
+    backgroundColor: '#4a3319',
+    fill: {
+      vector: {
+        viewBox: 96,
+        slice: [18, 18, 18, 18],
+        paths: [
+          { d: 'M4 1H92A3 3 0 0 1 95 4V92A3 3 0 0 1 92 95H4A3 3 0 0 1 1 92V4A3 3 0 0 1 4 1Z', color: '#664723' },
+          { d: 'M8.5 8.5H87.5V87.5H8.5Z', color: '#4a3319' },
+          { d: 'M1.6 92V4A2.4 2.4 0 0 1 4 1.6H92M87.5 8.5V87.5H8.5', strokeWidth: 1.2, color: '#94703c' },
+          { d: 'M94.4 4V92A2.4 2.4 0 0 1 92 94.4H4M8.5 87.5V8.5H87.5', strokeWidth: 1.2, color: '#2f200f' },
+          { d: REMACHES.map(([x, y]) => punto(x! + 0.6, y! + 0.7, 2.4)).join(''), color: '#2f200f' },
+          { d: REMACHES.map(([x, y]) => punto(x!, y!, 2.2)).join(''), color: '#94703c' },
+        ],
+      },
+    },
+    paddingY: 14,
+    paddingX: 22,
+  },
+  AssistantMessage: {
+    backgroundColor: '#121216f0',
+    fill: {
+      vector: {
+        viewBox: 96,
+        slice: [18, 8, 18, 18],
+        repeat: true,
+        paths: [
+          { d: 'M0 0H96V96H0Z', color: '#121216f0' },
+          { d: 'M0 0H17V96H0Z', color: '#1e1c20' },
+          { d: 'M17 0H18V96H17Z', color: '#5a432c' },
+          { d: 'M8.5 11V86', strokeWidth: 1.8, color: '#7a5833' },
+          { d: 'M8.5 1L11.6 8.6L9.4 14H7.6L5.4 8.6Z', color: '#6a7378' },
+          { d: 'M7.4 83H9.6L10.4 86L8.5 95L6.6 86Z', color: '#94683a' },
+          { d: discos(6.6), color: '#94683a' },
+          { d: discos(5.3), color: '#a3302c' },
+          { d: discos(2.9), strokeWidth: 0.9, color: '#b94c43' },
+          { d: discos(1.3), color: '#94683a' },
+        ],
+      },
+    },
+    paddingY: 10,
+    paddingLeft: 32,
+    paddingRight: 16,
+  },
+  ToolUse: { color: '#b7ad9c', backgroundColor: '#1a1a1f', borderColor: '#5a432c', radius: 2, paddingX: 10 },
+}
+
 // La paleta de Kemet, solo de noche: negro profundo y texto arenisca. El acento es el
 // turquesa de la fayenza; el peligro, la cornalina; el éxito, la malaquita; el aviso, el oro;
 // y pro, el lapislázuli: las piedras de las joyas egipcias, todas distintas en el código.
@@ -684,7 +744,6 @@ const ESTILO_KEMET: ThemeStyle = {
 // es verde abeto en Abeto y azul noche en Aldea y Trineo, y va opaco del todo: las luces son
 // claras como las letras, así que la aplicación pinta el color de fondo otra vez debajo de
 // las palabras, y con un panel transparente se vería el parche.
-const punto = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`
 const LUCES = ([['#f1c88b', 12.8, 26], ['#d9535a', 5.2, 48], ['#edf2ee', 12.8, 70]] as const).flatMap(([color, x, y]) => [
   { d: punto(x, y, 4.6), color: `${color}38` as const },
   { d: punto(x, y, 2.3), color },
@@ -845,11 +904,11 @@ export const TEMAS: Tema[] = [
   nuevoTema('oraculo', 'Oráculo', 'Olimpo', '#121c30', 'Oráculo: el busto laureado, a la luz del trípode de Delfos.',
     paletaOlimpo('Oráculo', 'oraculo'), ORACULO, M_ORACULO, ESTILO_OLIMPO),
   nuevoTema('hoplita', 'Hoplita', 'Esparta', '#17141a', 'Hoplita: un casco corintio de bronce con su cresta roja.',
-    paletaEsparta('Hoplita', 'hoplita'), HOPLITA, M_HOPLITA),
+    paletaEsparta('Hoplita', 'hoplita'), HOPLITA, M_HOPLITA, ESTILO_ESPARTA),
   nuevoTema('falange', 'Falange', 'Esparta', '#181416', 'Falange: escudos y lanzas en formación, fila tras fila.',
-    paletaEsparta('Falange', 'falange'), FALANGE, M_FALANGE),
+    paletaEsparta('Falange', 'falange'), FALANGE, M_FALANGE, ESTILO_ESPARTA),
   nuevoTema('termopilas', 'Termópilas', 'Esparta', '#1a1214', 'Termópilas: un hoplita guarda el paso ante el horizonte rojo.',
-    paletaEsparta('Termópilas', 'termopilas'), TERMOPILAS, M_TERMOPILAS),
+    paletaEsparta('Termópilas', 'termopilas'), TERMOPILAS, M_TERMOPILAS, ESTILO_ESPARTA),
   nuevoTema('faraon', 'Faraón', 'Kemet', '#121820', 'Faraón: el perfil del rey con su nemes, ante el disco solar.',
     paletaKemet('Faraón', 'faraon'), FARAON, M_FARAON, ESTILO_KEMET),
   nuevoTema('anubis', 'Anubis', 'Kemet', '#10171e', 'Anubis: el dios chacal junto a la balanza del juicio.',
