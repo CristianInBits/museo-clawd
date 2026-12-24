@@ -561,6 +561,57 @@ function paletaOlimpo(nombre: string, id: string) {
     { accent: '#8fb6e0', danger: '#e0735a', success: '#a8c48a', warning: '#d6b46f', pro: '#b9a0e0' })
 }
 
+// Los mensajes de Olimpo. Los de la persona van en una placa de mármol con las esquinas
+// vaciadas, vetas grises y un filete de oro. Las respuestas, en un panel azul noche casi
+// opaco con una greca de oro a la izquierda, que se repite a lo alto entre dos rosetas. Las
+// cinco vueltas de la greca van centradas, y así una respuesta de una línea enseña una entera.
+const MARMOL = 'M12 1.5H84A10.5 10.5 0 0 0 94.5 12V84A10.5 10.5 0 0 0 84 94.5H12A10.5 10.5 0 0 0 1.5 84V12A10.5 10.5 0 0 0 12 1.5Z'
+const GRECA = [19.75, 31.75, 43.75, 55.75, 67.75].map(y => `M2.5 ${y}H12.5V${y + 8.5}H6V${y + 3.5}H9.5`).join('')
+const ESTILO_OLIMPO: ThemeStyle = {
+  Heading: { fontFamily: ['serif'], fontWeight: 'bold', letterSpacing: 1 },
+  UserMessage: {
+    color: '#141b28',
+    backgroundColor: '#d9d4c8',
+    fill: {
+      vector: {
+        viewBox: 96,
+        slice: [18, 18, 18, 18],
+        paths: [
+          { d: MARMOL, color: '#d9d4c8' },
+          { d: 'M7 34C24 30 34 44 52 40C66 37 76 46 89 42M7 66C22 70 36 58 50 62C68 67 78 58 89 61', strokeWidth: 1.6, color: '#cdc8bc' },
+          { d: 'M34 41C42 48 48 52 62 53M50 62C58 56 66 54 78 55', strokeWidth: 0.8, color: '#c8c3b7' },
+          { d: MARMOL, strokeWidth: 1.4, color: '#f0ece2' },
+          { d: 'M15.3 5.5H80.7A14.4 14.4 0 0 0 90.5 15.3V80.7A14.4 14.4 0 0 0 80.7 90.5H15.3A14.4 14.4 0 0 0 5.5 80.7V15.3A14.4 14.4 0 0 0 15.3 5.5Z', strokeWidth: 1.1, color: '#a07c36' },
+        ],
+      },
+    },
+    paddingY: 13,
+    paddingX: 22,
+  },
+  AssistantMessage: {
+    backgroundColor: '#0f1a2df0',
+    fill: {
+      vector: {
+        viewBox: 96,
+        slice: [18, 8, 18, 16],
+        repeat: true,
+        paths: [
+          { d: 'M0 0H96V96H0Z', color: '#0f1a2df0' },
+          { d: 'M0 0H15V96H0Z', color: '#182842' },
+          { d: 'M2.5 17V79M1 16.5H14M1 79.5H14', strokeWidth: 1.4, color: '#94733a' },
+          { d: GRECA, strokeWidth: 1.4, color: '#94733a' },
+          { d: 'M3.3 8a4.2 4.2 0 1 0 8.4 0a4.2 4.2 0 1 0 -8.4 0ZM3.3 88a4.2 4.2 0 1 0 8.4 0a4.2 4.2 0 1 0 -8.4 0Z', strokeWidth: 1.2, color: '#94733a' },
+          { d: 'M6 8a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM6 88a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z', color: '#94733a' },
+        ],
+      },
+    },
+    paddingY: 10,
+    paddingLeft: 29,
+    paddingRight: 16,
+  },
+  ToolUse: { color: '#bcc3cc', backgroundColor: '#15233b', borderColor: '#5c4d30', radius: 2, paddingX: 10 },
+}
+
 // La paleta de Esparta, solo de noche: negro carbón y texto marfil. El acento es el bronce;
 // el peligro, el rojo espartano; y como el ámbar de los avisos se confundiría con el
 // bronce, el aviso es un amarillo oliva, el éxito un verde jade y pro un azul acero.
@@ -788,11 +839,11 @@ export const TEMAS: Tema[] = [
   nuevoTema('thor', 'Thor', 'Valhalla', '#0d1620', 'Thor: el dios del trueno alza su martillo en la tormenta.',
     paletaValhalla('Thor', 'thor'), THOR, M_THOR, ESTILO_VALHALLA),
   nuevoTema('santuario', 'Santuario', 'Olimpo', '#14233b', 'Santuario: un templo de mármol sobre las nubes, a la luz del ocaso.',
-    paletaOlimpo('Santuario', 'santuario'), SANTUARIO, M_SANTUARIO),
+    paletaOlimpo('Santuario', 'santuario'), SANTUARIO, M_SANTUARIO, ESTILO_OLIMPO),
   nuevoTema('zeus', 'Zeus', 'Olimpo', '#111d33', 'Zeus: un rayo de oro cruza la tormenta.',
-    paletaOlimpo('Zeus', 'zeus'), ZEUS, M_ZEUS),
+    paletaOlimpo('Zeus', 'zeus'), ZEUS, M_ZEUS, ESTILO_OLIMPO),
   nuevoTema('oraculo', 'Oráculo', 'Olimpo', '#121c30', 'Oráculo: el busto laureado, a la luz del trípode de Delfos.',
-    paletaOlimpo('Oráculo', 'oraculo'), ORACULO, M_ORACULO),
+    paletaOlimpo('Oráculo', 'oraculo'), ORACULO, M_ORACULO, ESTILO_OLIMPO),
   nuevoTema('hoplita', 'Hoplita', 'Esparta', '#17141a', 'Hoplita: un casco corintio de bronce con su cresta roja.',
     paletaEsparta('Hoplita', 'hoplita'), HOPLITA, M_HOPLITA),
   nuevoTema('falange', 'Falange', 'Esparta', '#181416', 'Falange: escudos y lanzas en formación, fila tras fila.',
