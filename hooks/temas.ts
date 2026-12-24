@@ -967,7 +967,9 @@ const ESTILO_BRUMA = estiloAurora({
 // con una estrella arriba a la izquierda y, por su eje, tres planetas en sus órbitas, que se
 // repiten a lo alto. El del anillo va centrado, y así una respuesta de una línea enseña uno
 // entero. Los fondos van opacos del todo, porque la luz es tan clara como las letras.
-const PLACA = 'M14 1.5H91A3.5 3.5 0 0 1 94.5 5V82L82 94.5H5A3.5 3.5 0 0 1 1.5 91V14Z'
+// El tramo de la placa que se estira mide solo 8 de alto, como en un mensaje de una línea: con
+// 56, la aplicación lo aplastaba y dejaba ver una cuña de la esquina cortada.
+const PLACA = 'M14 1.5H91A3.5 3.5 0 0 1 94.5 5V34L82 46.5H5A3.5 3.5 0 0 1 1.5 43V14Z'
 const orbita = (y: number) => `M2 ${y - 2.4}Q9 ${y + 2.4} 16 ${y - 2.4}`
 const sombra = (y: number, r: number) => `M${9 - r} ${y}a${r} ${r} 0 0 0 ${2 * r} 0Z`
 type Astros = { luz: Hex; cerca: Hex; anillado: Hex; lejos: Hex }
@@ -979,17 +981,17 @@ function estiloEspacio(a: Astros): ThemeStyle {
       backgroundColor: '#1d1915',
       fill: {
         vector: {
-          viewBox: 96,
+          viewBox: [96, 48],
           slice: [20, 20, 20, 20],
           paths: [
             { d: PLACA, color: '#1d1915' },
-            { d: 'M14 6H90V80L80 90H6V16Z', strokeWidth: 0.8, color: '#322b23' },
+            { d: 'M14 6H90V32L80 42H6V16Z', strokeWidth: 0.8, color: '#322b23' },
             { d: PLACA, strokeWidth: 1.2, color: '#6e5a3c' },
-            { d: 'M1.5 80V14L14 1.5H80', strokeWidth: 6, color: `${a.luz}20` },
-            { d: 'M0.8 80L0.6 13.6L13.6 0.6L80 0.8V2L14.4 3L3 14.4L2 80Z', color: a.luz },
+            { d: 'M1.5 32V14L14 1.5H80', strokeWidth: 6, color: `${a.luz}20` },
+            { d: 'M0.8 32L0.6 13.6L13.6 0.6L80 0.8V2L14.4 3L3 14.4L2 32Z', color: a.luz },
             { d: punto(88, 8.5, 3.6), color: `${a.luz}38` },
             { d: punto(88, 8.5, 1.5), color: a.luz },
-            { d: 'M9 86.5H11V88H9ZM13 86.5H15V88H13ZM17 86.5H19V88H17Z', color: '#6e5a3c' },
+            { d: 'M9 38.5H11V40H9ZM13 38.5H15V40H13ZM17 38.5H19V40H17Z', color: '#6e5a3c' },
           ],
         },
       },

@@ -5,7 +5,7 @@ Mod de Claude Code con veintiocho temas para la aplicación de escritorio. Cada 
 Es un proyecto de la comunidad, sin relación con Anthropic. Clawd es la mascota de Claude.
 
 <p align="center">
-  <img src="imagenes/ventana-anillos.png" width="820" alt="La aplicación de escritorio de Claude con el tema Anillos: un planeta gigante con anillos a la derecha, estrellas sobre un fondo casi negro y los paneles de cristal de la aplicación por encima">
+  <img src="imagenes/ventana-anillos.png" width="820" alt="La aplicación de escritorio de Claude con el tema Anillos: un planeta gigante con anillos a la derecha, estrellas sobre un fondo casi negro y, por encima, una pregunta en una placa de nave y su respuesta en un panel con una hilera de planetas en el borde">
 </p>
 
 ## 🎨 Los temas
