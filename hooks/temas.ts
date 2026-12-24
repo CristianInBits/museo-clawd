@@ -495,6 +495,64 @@ function paletaValhalla(nombre: string, id: string) {
     { accent: '#7fb3c9', danger: '#e2625a', success: '#a3d4ae', warning: '#d6a35f', pro: '#a597d6' })
 }
 
+// Los mensajes de Valhalla. Los de la persona van tallados en una tabla de madera oscura, con
+// las esquinas cortadas, vetas y un clavo de hierro en cada una. Las respuestas, en un panel
+// azul noche casi opaco con una trenza a la izquierda, de un cabo azul hielo y otro ámbar,
+// que se repite a lo alto entre dos runas, las dos primeras del futhark. Todos los colores
+// de los dibujos contrastan 3 a 1 o más con las letras claras: si no, la aplicación pintaría
+// el color de fondo otra vez debajo de las palabras y taparía las vetas.
+const TABLA = 'M8 1H88L95 8V88L88 95H8L1 88V8Z'
+const cabo = (x0: number, x1: number) =>
+  `M${x0} 20${[20, 36, 52].map(y => `C${x0} ${y + 4} ${x1} ${y + 4} ${x1} ${y + 8}C${x1} ${y + 12} ${x0} ${y + 12} ${x0} ${y + 16}`).join('')}`
+const ESTILO_VALHALLA: ThemeStyle = {
+  Heading: { fontFamily: ['sans'], fontWeight: 'bold', letterSpacing: 0.6 },
+  UserMessage: {
+    color: '#f1e6d4',
+    backgroundColor: '#3a2b20',
+    fill: {
+      vector: {
+        viewBox: 96,
+        slice: [16, 16, 16, 16],
+        paths: [
+          { d: TABLA, color: '#3a2b20' },
+          { d: 'M2 27H16C34 24 60 31 80 27H94M2 58H16C36 62 62 54 80 58H94M2 71H16C40 68 58 74 80 71H94', strokeWidth: 1.2, color: '#2d2018' },
+          { d: 'M2 40H16C40 44 56 36 80 41H94M2 49H16C34 47 64 52 80 48H94', strokeWidth: 1, color: '#483526' },
+          { d: TABLA, strokeWidth: 1.6, color: '#94683a' },
+          {
+            d: [[8.5, 8.5], [87.5, 8.5], [8.5, 87.5], [87.5, 87.5]].map(([x, y]) => `M${x! - 1.8} ${y}a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0Z`).join(''),
+            color: '#6f7c7e',
+          },
+        ],
+      },
+    },
+    paddingY: 12,
+    paddingX: 22,
+  },
+  AssistantMessage: {
+    backgroundColor: '#0d1620f0',
+    fill: {
+      vector: {
+        viewBox: [96, 88],
+        slice: [20, 8, 20, 16],
+        repeat: true,
+        paths: [
+          { d: 'M0 0H96V88H0Z', color: '#0d1620f0' },
+          { d: 'M0 0H14V88H0Z', color: '#16242f' },
+          { d: 'M14 0H15V88H14Z', color: '#345567' },
+          { d: cabo(3.5, 10.5), strokeWidth: 1.7, color: '#53849a' },
+          { d: cabo(10.5, 3.5), strokeWidth: 1.7, color: '#94683a' },
+          { d: 'M2 18.5H12M2 69.5H12', strokeWidth: 1, color: '#53849a' },
+          { d: 'M4.5 3V15.5M4.5 8L10 4M4.5 12L10 8M4 85V73L10 77V85', strokeWidth: 1.5, color: '#53849a' },
+        ],
+      },
+    },
+    paddingY: 10,
+    paddingLeft: 28,
+    paddingRight: 16,
+  },
+  ToolUse: { color: '#b3c1bf', backgroundColor: '#142231', borderColor: '#345567', radius: 2, paddingX: 10 },
+}
+
 // La paleta de Olimpo, solo de noche: azul noche y texto blanco mármol. El acento es el azul
 // celestial, el aviso lleva el oro olímpico, el éxito es verde oliva, el peligro rojo
 // terracota y pro un lila, para que en el código no se junten dos colores.
@@ -653,13 +711,13 @@ export const TEMAS: Tema[] = [
   nuevoTema('teselado', 'Teselado', 'Espacio profundo', '#0b0805', 'Teselado: marcos de luz que se pierden en la distancia.',
     paletaEspacio('Teselado', 'teselado'), TESELADO, M_TESELADO),
   nuevoTema('drakkar', 'Drakkar', 'Valhalla', '#0f1a24', 'Drakkar: un barco vikingo que se mece entre los fiordos.',
-    paletaValhalla('Drakkar', 'drakkar'), DRAKKAR, M_DRAKKAR),
+    paletaValhalla('Drakkar', 'drakkar'), DRAKKAR, M_DRAKKAR, ESTILO_VALHALLA),
   nuevoTema('jarl', 'Jarl', 'Valhalla', '#111a23', 'Jarl: un guerrero nórdico en la cresta nevada, junto a su piedra rúnica.',
-    paletaValhalla('Jarl', 'jarl'), JARL, M_JARL),
+    paletaValhalla('Jarl', 'jarl'), JARL, M_JARL, ESTILO_VALHALLA),
   nuevoTema('yggdrasil', 'Yggdrasil', 'Valhalla', '#0e191c', 'Yggdrasil: el árbol del mundo, con runas que despiertan.',
-    paletaValhalla('Yggdrasil', 'yggdrasil'), YGGDRASIL, M_YGGDRASIL),
+    paletaValhalla('Yggdrasil', 'yggdrasil'), YGGDRASIL, M_YGGDRASIL, ESTILO_VALHALLA),
   nuevoTema('thor', 'Thor', 'Valhalla', '#0d1620', 'Thor: el dios del trueno alza su martillo en la tormenta.',
-    paletaValhalla('Thor', 'thor'), THOR, M_THOR),
+    paletaValhalla('Thor', 'thor'), THOR, M_THOR, ESTILO_VALHALLA),
   nuevoTema('santuario', 'Santuario', 'Olimpo', '#14233b', 'Santuario: un templo de mármol sobre las nubes, a la luz del ocaso.',
     paletaOlimpo('Santuario', 'santuario'), SANTUARIO, M_SANTUARIO),
   nuevoTema('zeus', 'Zeus', 'Olimpo', '#111d33', 'Zeus: un rayo de oro cruza la tormenta.',

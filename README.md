@@ -10,7 +10,7 @@ Es un proyecto de la comunidad, sin relación con Anthropic. Clawd es la mascota
 
 ## 🎨 Los temas
 
-Están en nueve salas: Neón nocturno, Aurora, Bushidō, Espacio profundo, Valhalla, Olimpo, Esparta, Kemet y Nochebuena. Todos son para el modo oscuro y dejan despejado el centro de la escena, que es donde va la conversación. Los de Bushidō y los de Kemet también dan estilo a los mensajes: en Bushidō, los tuyos van en una hoja de pergamino, y en Kemet, en un cartucho de papiro.
+Están en nueve salas: Neón nocturno, Aurora, Bushidō, Espacio profundo, Valhalla, Olimpo, Esparta, Kemet y Nochebuena. Todos son para el modo oscuro y dejan despejado el centro de la escena, que es donde va la conversación. Los de Bushidō, Valhalla y Kemet también dan estilo a los mensajes: los tuyos van en una hoja de pergamino en Bushidō, en una tabla de madera en Valhalla y en un cartucho de papiro en Kemet.
 
 <p align="center">
   <img src="imagenes/temas.png" width="820" alt="Las escenas de los veintiocho temas, una fila por sala: Circuito, Horizonte y Constelación en Neón nocturno; Boreal, Austral y Bruma en Aurora; Ronin, Katana y Fortaleza en Bushidō; Singularidad, Anillos y Teselado en Espacio profundo; Drakkar, Jarl, Yggdrasil y Thor en Valhalla; Santuario, Zeus y Oráculo en Olimpo; Hoplita, Falange y Termópilas en Esparta; Faraón, Anubis y Jeroglíficos en Kemet; y Abeto, Aldea y Trineo en Nochebuena">
