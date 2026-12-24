@@ -111,10 +111,10 @@ test('al empezar vuelve a poner el tema guardado: Ronin, solo de noche y con su 
   expect(m.puestos[0]?.backdrop).toEqual({ scene: 'ronin-v5', glass: { blur: 12, opacity: 0.3, tint: '#140e10' } })
 })
 
-test('los temas de Neón nocturno, Bushidō, Valhalla, Olimpo, Esparta, Kemet y Nochebuena llevan su estilo de mensajes, y los demás no', async ($, on) => {
+test('los temas de Neón nocturno, Aurora, Bushidō, Valhalla, Olimpo, Esparta, Kemet y Nochebuena llevan su estilo de mensajes, y los demás no', async ($, on) => {
   const m = motor(on)
 
-  const conEstilo = ['circuito', 'horizonte', 'constelacion', 'ronin', 'katana', 'fortaleza', 'drakkar', 'jarl', 'yggdrasil', 'thor', 'santuario', 'zeus', 'oraculo', 'hoplita', 'falange', 'termopilas', 'faraon', 'anubis', 'jeroglificos', 'abeto', 'aldea', 'trineo']
+  const conEstilo = ['circuito', 'horizonte', 'constelacion', 'boreal', 'austral', 'bruma', 'ronin', 'katana', 'fortaleza', 'drakkar', 'jarl', 'yggdrasil', 'thor', 'santuario', 'zeus', 'oraculo', 'hoplita', 'falange', 'termopilas', 'faraon', 'anubis', 'jeroglificos', 'abeto', 'aldea', 'trineo']
   for (const id of [...conEstilo, 'anillos']) {
     await tema($, id)
   }

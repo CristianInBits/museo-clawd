@@ -887,6 +887,80 @@ const ESTILO_HORIZONTE = estiloNeon({
   panel: '#0b0918', banda: '#17122d', fila: '#17122d', texto: '#c4b5e0',
 })
 
+// Los mensajes de Aurora, con los colores de cada tema. Los de la persona van en una placa de
+// hielo oscuro con las esquinas desiguales, el borde escarchado y dos grietas en dos de las
+// esquinas. Las respuestas, en un panel de noche polar con una cortina de luz a la izquierda,
+// hecha de rayos de largo distinto: como cada rayo es una tira horizontal, la cortina se
+// repite a lo alto sin que se note el corte. Los fondos van opacos del todo, como en Neón
+// nocturno, porque la luz es tan clara como las letras.
+const HIELO = 'M10 1.5H82L94.5 11V87L89 94.5H15L1.5 85V8Z'
+const ESCARCHA = 'M5.7 4.7L10.5 18M5.7 4.7L19 9M91.8 90.8L86 77M91.8 90.8L77 86.5'
+const flecos = (parte: number) => [...Array(48)].map((_, i) => {
+  const largo = (10 + 4 * Math.sin((i * Math.PI) / 15) + 2 * Math.sin((i * 2 * Math.PI) / 5)) * parte
+  return `M2.5 ${2 * i}h${largo.toFixed(1)}v2h-${largo.toFixed(1)}Z`
+}).join('')
+type Polar = { luz: Hex; punta: Hex; hielo: Hex; faceta: Hex; letra: Hex; panel: Hex; fila: Hex; borde: Hex; texto: Hex }
+function estiloAurora(p: Polar): ThemeStyle {
+  return {
+    Heading: { color: p.luz, fontFamily: ['sans'], fontWeight: 'semibold', letterSpacing: 0.4 },
+    UserMessage: {
+      color: p.letra,
+      backgroundColor: p.hielo,
+      fill: {
+        vector: {
+          viewBox: 96,
+          slice: [20, 20, 20, 20],
+          paths: [
+            { d: HIELO, color: p.hielo },
+            { d: 'M10 1.5H82L94.5 11L88 9L80 6H13L6 11L1.5 8ZM94.5 11V87L91 82V14Z', color: p.faceta },
+            { d: HIELO, strokeWidth: 6, color: `${p.luz}1c` },
+            { d: HIELO, strokeWidth: 3, color: `${p.luz}38` },
+            { d: HIELO, strokeWidth: 1.2, color: '#d8eef6' },
+            { d: ESCARCHA, strokeWidth: 0.8, color: '#d8eef6a0' },
+          ],
+        },
+      },
+      paddingY: 13,
+      paddingX: 24,
+    },
+    AssistantMessage: {
+      backgroundColor: p.panel,
+      fill: {
+        vector: {
+          viewBox: 96,
+          slice: [18, 8, 18, 20],
+          repeat: true,
+          paths: [
+            { d: 'M0 0H96V96H0Z', color: p.panel },
+            { d: flecos(1), color: `${p.punta}50` },
+            { d: flecos(0.66), color: `${p.luz}48` },
+            { d: flecos(0.36), color: `${p.luz}80` },
+            { d: 'M0 0H6V96H0Z', color: `${p.luz}28` },
+            { d: 'M1.5 0H3.5V96H1.5Z', color: p.luz },
+            { d: 'M2.1 0H2.9V96H2.1Z', color: '#ffffffb0' },
+          ],
+        },
+      },
+      paddingY: 10,
+      paddingLeft: 32,
+      paddingRight: 16,
+    },
+    ToolUse: { color: p.texto, backgroundColor: p.fila, borderColor: p.borde, radius: 3, paddingX: 10 },
+  }
+}
+const ESTILO_BOREAL = estiloAurora({
+  luz: '#7ff5a8', punta: '#2dd4bf', hielo: '#0e2a38', faceta: '#1b4454', letra: '#eafaf6',
+  panel: '#040d16', fila: '#081723', borde: '#1f4a50', texto: '#a9cfc4',
+})
+const ESTILO_AUSTRAL = estiloAurora({
+  luz: '#ff8fb1', punta: '#a78bfa', hielo: '#261a42', faceta: '#40305f', letra: '#fdf0f6',
+  panel: '#0a071c', fila: '#120e2b', borde: '#4a3565', texto: '#d6bfd6',
+})
+const ESTILO_BRUMA = estiloAurora({
+  luz: '#5eead4', punta: '#a78bfa', hielo: '#15304f', faceta: '#264b70', letra: '#eef6fd',
+  panel: '#081428', fila: '#0d1d38', borde: '#2a4a70', texto: '#a8bfd6',
+})
+
 // --- La tabla ---------------------------------------------------------------------
 
 const NEON_GIT: Git = { added: '#2fb86c', removed: '#ff6f8e', modified: '#ffc857', merged: '#c9a4ff' }
@@ -938,15 +1012,15 @@ export const TEMAS: Tema[] = [
   nuevoTema('boreal', 'Boreal', 'Aurora', '#04121c', 'Boreal: cortinas verdes que ondulan sobre las montañas.',
     paleta('Boreal', 'boreal', ['#020812', '#061019', '#081723', '#0c1e2c', '#e6f7f1', '#a9cfc4', '#7fa79c'],
       { accent: '#5eead4', danger: '#ff5f6d', success: '#a3e635', warning: '#ffc857', pro: '#a78bfa' }),
-    BOREAL, cortina('#7ff5a8', '#2fb86c')),
+    BOREAL, cortina('#7ff5a8', '#2fb86c'), ESTILO_BOREAL),
   nuevoTema('austral', 'Austral', 'Aurora', '#120a24', 'Austral: cortinas rosa y lila sobre el mar, con su reflejo.',
     paleta('Austral', 'austral', ['#07051a', '#0d0a22', '#120e2b', '#181335', '#fbeaf2', '#d6bfd6', '#a993b8'],
       { accent: '#ff8fb1', danger: '#ff5533', success: '#7ff5a8', warning: '#ffc857', pro: '#a78bfa' }),
-    AUSTRAL, cortina('#ff6f8e', '#a78bfa')),
+    AUSTRAL, cortina('#ff6f8e', '#a78bfa'), ESTILO_AUSTRAL),
   nuevoTema('bruma', 'Bruma', 'Aurora', '#0a1830', 'Bruma: luces suaves que derivan despacio.',
     paleta('Bruma', 'bruma', ['#081428', '#0b1a30', '#0d1d38', '#12243f', '#e6f0fa', '#a8bfd6', '#7f97b3'],
       { accent: '#8ea2ff', danger: '#ff5f6d', success: '#4ade80', warning: '#ffc857', pro: '#2dd4bf' }),
-    BRUMA, M_BRUMA),
+    BRUMA, M_BRUMA, ESTILO_BRUMA),
   nuevoTema('ronin', 'Ronin', 'Bushidō', '#140e10', 'Ronin: un guerrero solo ante un sol rojo enorme.',
     paletaBushido('Ronin', 'ronin'), RONIN, M_RONIN, ESTILO_BUSHIDO),
   nuevoTema('katana', 'Katana', 'Bushidō', '#0e1014', 'Katana: una hoja de acero que cruza la noche.',
