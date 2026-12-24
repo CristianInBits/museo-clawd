@@ -6,6 +6,7 @@ import { SALAS, TEMAS, escenaDe, temasDe } from './temas'
 type Puesto = {
   colors?: { label?: string; inputs?: { light?: unknown; dark?: unknown } }
   backdrop?: { scene?: string; glass?: unknown }
+  style?: Record<string, unknown>
 }
 type Motor = Parameters<TestBody>[0]
 type Ganchos = Parameters<TestBody>[1]
@@ -108,6 +109,37 @@ test('al empezar vuelve a poner el tema guardado: Ronin, solo de noche y con su 
   expect(m.puestos[0]?.colors?.inputs?.dark).toBeDefined()
   expect(m.puestos[0]?.colors?.inputs?.light).toBeUndefined()
   expect(m.puestos[0]?.backdrop).toEqual({ scene: 'ronin-v5', glass: { blur: 12, opacity: 0.3, tint: '#140e10' } })
+})
+
+test('los tres temas de Bushidō llevan su estilo de mensajes, y los demás no', async ($, on) => {
+  const m = motor(on)
+
+  await tema($, 'ronin')
+  await tema($, 'katana')
+  await tema($, 'fortaleza')
+  await tema($, 'anillos')
+
+  expect(m.puestos.slice(0, 3).map(p => Object.keys(p.style ?? {}))).toEqual(Array(3).fill(['Heading', 'UserMessage', 'AssistantMessage', 'ToolUse']))
+  expect(m.puestos[3]?.style).toBeUndefined()
+  expect(TEMAS.filter(t => t.estilo !== undefined).map(t => t.id)).toEqual(['ronin', 'katana', 'fortaleza'])
+})
+
+test('si la aplicación rechaza el estilo, el tema se pone sin él', async ($, on) => {
+  const puestos: Puesto[] = []
+  on('theme.set', (_, e) => {
+    if ((e as Puesto).style !== undefined) {
+      throw new Error('style: atributo desconocido')
+    }
+    puestos.push(e as Puesto)
+
+    return { value: { isDrawn: true, requestId: 'backdrop' } }
+  })
+  on('store.set', () => ({ value: undefined }))
+
+  const r = await tema($, 'ronin')
+
+  expect(puestos.map(p => p.colors?.label)).toEqual(['Ronin'])
+  expect(r.text).toBe('Ronin: un guerrero solo ante un sol rojo enorme.')
 })
 
 test('un tema guardado que ya no está en el Museo se olvida con un solo aviso', async ($, on) => {

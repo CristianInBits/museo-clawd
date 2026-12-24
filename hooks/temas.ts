@@ -1,4 +1,4 @@
-import type { ThemeColors } from 'claude-code'
+import type { ThemeColors, ThemeStyle } from 'claude-code'
 
 import { FORTALEZA, KATANA, RONIN } from './bushido'
 import { DRAKKAR, JARL, THOR, YGGDRASIL } from './valhalla'
@@ -36,6 +36,8 @@ export type Tema = {
   problemas: string[]
   escena: string
   motivo: string
+  /** Cómo se ven los mensajes de la conversación; sin él, como los dibuja la aplicación. */
+  estilo?: ThemeStyle
 }
 
 export type Sala = { id: string; nombre: string }
@@ -439,6 +441,52 @@ function paletaBushido(nombre: string, id: string) {
     { accent: '#b8354a', danger: '#e8742a', success: '#8aa86a', warning: '#d9a441', pro: '#7f9cc4' })
 }
 
+// Los mensajes de Bushidō. Los de la persona, en una hoja de pergamino con tinta oscura y un
+// sello carmesí en la esquina de abajo a la derecha. Las respuestas, en un panel de tinta casi
+// opaco, con una pincelada carmesí a la izquierda que se afina en las puntas. Las filas de
+// herramientas, en pizarra. Los dibujos llevan `slice`: las esquinas salen a su tamaño y lo
+// de en medio se estira, así que valen para un mensaje de cualquier largo. Los títulos no
+// llevan color propio, porque también pueden salir sobre el pergamino.
+const ESTILO_BUSHIDO: ThemeStyle = {
+  Heading: { fontFamily: ['serif'], fontWeight: 'semibold', letterSpacing: 0.2 },
+  UserMessage: {
+    color: '#1b1a1e',
+    backgroundColor: '#ddd0bb',
+    fill: {
+      vector: {
+        viewBox: 96,
+        slice: [12, 30, 26, 14],
+        paths: [
+          { d: 'M3 1L14 0H66L93 1L96 4V70L95 93L91 96L66 95H14L4 96L0 92L1 70V12Z', color: '#ddd0bb' },
+          { d: 'M74 77L87 76L88 89L75 90Z', color: '#b83535' },
+          { d: 'M77.5 80H84.5M81 80V86.5M78 86.5H84', strokeWidth: 1.2, color: '#ddd0bb' },
+        ],
+      },
+    },
+    paddingTop: 11,
+    paddingBottom: 12,
+    paddingLeft: 18,
+    paddingRight: 34,
+  },
+  AssistantMessage: {
+    backgroundColor: '#131419f0',
+    fill: {
+      vector: {
+        viewBox: 96,
+        slice: [16, 8, 16, 12],
+        paths: [
+          { d: 'M0 0H96V96H0Z', color: '#131419f0' },
+          { d: 'M3.4 2L5 16V80L3.8 94L2.6 80L2 16Z', color: '#b83535' },
+        ],
+      },
+    },
+    paddingY: 10,
+    paddingLeft: 20,
+    paddingRight: 16,
+  },
+  ToolUse: { color: '#c2b7a6', backgroundColor: '#1a1b22', borderColor: '#373238', radius: 2, paddingX: 10 },
+}
+
 // La paleta de Valhalla, solo de noche: azul noche nórdico y texto gris hielo. El acento
 // es azul hielo, el aviso lleva el ámbar del fuego, el éxito es verde musgo, el peligro
 // rojo óxido y pro un violeta frío, para que en el código no se junten dos colores.
@@ -495,6 +543,7 @@ function nuevoTema(
   hecha: { theme: ThemeColors; problems: string[] },
   escena: string,
   motivo: string,
+  estilo?: ThemeStyle,
 ): Tema {
   return {
     id,
@@ -506,6 +555,7 @@ function nuevoTema(
     problemas: hecha.problems,
     escena: conPrefijo(id, escena),
     motivo: conPrefijo(`${id}-m`, motivo),
+    ...(estilo !== undefined && { estilo }),
   }
 }
 
@@ -541,11 +591,11 @@ export const TEMAS: Tema[] = [
       { accent: '#8ea2ff', danger: '#ff5f6d', success: '#4ade80', warning: '#ffc857', pro: '#2dd4bf' }),
     BRUMA, M_BRUMA),
   nuevoTema('ronin', 'Ronin', 'Bushidō', '#140e10', 'Ronin: un guerrero solo ante un sol rojo enorme.',
-    paletaBushido('Ronin', 'ronin'), RONIN, M_RONIN),
+    paletaBushido('Ronin', 'ronin'), RONIN, M_RONIN, ESTILO_BUSHIDO),
   nuevoTema('katana', 'Katana', 'Bushidō', '#0e1014', 'Katana: una hoja de acero que cruza la noche.',
-    paletaBushido('Katana', 'katana'), KATANA, M_KATANA),
+    paletaBushido('Katana', 'katana'), KATANA, M_KATANA, ESTILO_BUSHIDO),
   nuevoTema('fortaleza', 'Fortaleza', 'Bushidō', '#101116', 'Fortaleza: un castillo sobre la colina, entre niebla y luna.',
-    paletaBushido('Fortaleza', 'fortaleza'), FORTALEZA, M_FORTALEZA),
+    paletaBushido('Fortaleza', 'fortaleza'), FORTALEZA, M_FORTALEZA, ESTILO_BUSHIDO),
   nuevoTema('singularidad', 'Singularidad', 'Espacio profundo', '#0a0806', 'Singularidad: la luz se curva alrededor de un agujero negro.',
     paletaEspacio('Singularidad', 'singularidad'), SINGULARIDAD, M_SINGULARIDAD),
   nuevoTema('anillos', 'Anillos', 'Espacio profundo', '#07090f', 'Anillos: un gigante de gas iluminado de lado por una estrella lejana.',
