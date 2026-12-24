@@ -111,17 +111,17 @@ test('al empezar vuelve a poner el tema guardado: Ronin, solo de noche y con su 
   expect(m.puestos[0]?.backdrop).toEqual({ scene: 'ronin-v5', glass: { blur: 12, opacity: 0.3, tint: '#140e10' } })
 })
 
-test('los tres temas de Bushidō llevan su estilo de mensajes, y los demás no', async ($, on) => {
+test('los temas de Bushidō y de Kemet llevan su estilo de mensajes, y los demás no', async ($, on) => {
   const m = motor(on)
 
-  await tema($, 'ronin')
-  await tema($, 'katana')
-  await tema($, 'fortaleza')
-  await tema($, 'anillos')
+  const conEstilo = ['ronin', 'katana', 'fortaleza', 'faraon', 'anubis', 'jeroglificos']
+  for (const id of [...conEstilo, 'anillos']) {
+    await tema($, id)
+  }
 
-  expect(m.puestos.slice(0, 3).map(p => Object.keys(p.style ?? {}))).toEqual(Array(3).fill(['Heading', 'UserMessage', 'AssistantMessage', 'ToolUse']))
-  expect(m.puestos[3]?.style).toBeUndefined()
-  expect(TEMAS.filter(t => t.estilo !== undefined).map(t => t.id)).toEqual(['ronin', 'katana', 'fortaleza'])
+  expect(m.puestos.slice(0, 6).map(p => Object.keys(p.style ?? {}))).toEqual(Array(6).fill(['Heading', 'UserMessage', 'AssistantMessage', 'ToolUse']))
+  expect(m.puestos[6]?.style).toBeUndefined()
+  expect(TEMAS.filter(t => t.estilo !== undefined).map(t => t.id)).toEqual(conEstilo)
 })
 
 test('si la aplicación rechaza el estilo, el tema se pone sin él', async ($, on) => {

@@ -519,6 +519,56 @@ function paletaKemet(nombre: string, id: string) {
     { accent: '#3cb8ae', danger: '#e0603c', success: '#8fca7a', warning: '#e3b44f', pro: '#7f9fe6' })
 }
 
+// Los mensajes de Kemet. Los de la persona van en un cartucho, el anillo que rodeaba los
+// nombres de los reyes: papiro con tinta oscura, un anillo de lapislázuli con su hilo de oro
+// y la barra del nudo a la derecha. Las respuestas, en un panel de piedra oscura casi opaco
+// con la cenefa de bloques de las tumbas a la izquierda, que se repite a lo alto con
+// `repeat`. El oro de la cenefa va apagado para que el texto claro contraste con él: si no,
+// la aplicación pintaría el color de fondo otra vez debajo de las palabras.
+// Cinco bloques de 16 puntos: uno en cada esquina y tres en medio, los que se repiten.
+const BLOQUES = (['#1f5c8f', '#1c807c', '#b4492f'] as const).map((color, i) => ({
+  d: [i, i + 3].filter(n => n < 5).map(n => `M2 ${16 * n + 2}H8V${16 * n + 14}H2Z`).join(''),
+  color,
+}))
+const ESTILO_KEMET: ThemeStyle = {
+  Heading: { fontFamily: ['serif'], fontWeight: 'semibold', letterSpacing: 0.8 },
+  UserMessage: {
+    color: '#17130e',
+    backgroundColor: '#dac598',
+    fill: {
+      vector: {
+        viewBox: 96,
+        slice: [20, 26, 20, 20],
+        paths: [
+          { d: 'M18 1.5H70A16 16 0 0 1 86 17.5V78.5A16 16 0 0 1 70 94.5H18A16 16 0 0 1 2 78.5V17.5A16 16 0 0 1 18 1.5Z', color: '#dac598' },
+          { d: 'M18 1.5H70A16 16 0 0 1 86 17.5V78.5A16 16 0 0 1 70 94.5H18A16 16 0 0 1 2 78.5V17.5A16 16 0 0 1 18 1.5Z', strokeWidth: 3, color: '#1f5c8f' },
+          { d: 'M18 5H70A12.5 12.5 0 0 1 82.5 17.5V78.5A12.5 12.5 0 0 1 70 91H18A12.5 12.5 0 0 1 5.5 78.5V17.5A12.5 12.5 0 0 1 18 5Z', strokeWidth: 1, color: '#a67c2e' },
+          { d: 'M87.5 2H92.5V94H87.5Z', color: '#1f5c8f' },
+        ],
+      },
+    },
+    paddingTop: 13,
+    paddingBottom: 13,
+    paddingLeft: 20,
+    paddingRight: 32,
+  },
+  AssistantMessage: {
+    backgroundColor: '#0f161df0',
+    fill: {
+      vector: {
+        viewBox: [96, 80],
+        slice: [16, 8, 16, 12],
+        repeat: true,
+        paths: [{ d: 'M0 0H96V80H0Z', color: '#0f161df0' }, { d: 'M0 0H1V80H0ZM9 0H10V80H9Z', color: '#94702f' }, ...BLOQUES],
+      },
+    },
+    paddingY: 10,
+    paddingLeft: 24,
+    paddingRight: 16,
+  },
+  ToolUse: { color: '#c7b896', backgroundColor: '#141d27', borderColor: '#4a4029', radius: 2, paddingX: 10 },
+}
+
 // La paleta de Nochebuena, solo de noche, con el texto blanco nieve: el gris va teñido de
 // verde abeto en Abeto y de azul noche en Aldea y Trineo. El acento es el verde abeto; el
 // aviso, el oro cálido de la estrella; el peligro, el rojo navideño; el éxito, un verde
@@ -623,11 +673,11 @@ export const TEMAS: Tema[] = [
   nuevoTema('termopilas', 'Termópilas', 'Esparta', '#1a1214', 'Termópilas: un hoplita guarda el paso ante el horizonte rojo.',
     paletaEsparta('Termópilas', 'termopilas'), TERMOPILAS, M_TERMOPILAS),
   nuevoTema('faraon', 'Faraón', 'Kemet', '#121820', 'Faraón: el perfil del rey con su nemes, ante el disco solar.',
-    paletaKemet('Faraón', 'faraon'), FARAON, M_FARAON),
+    paletaKemet('Faraón', 'faraon'), FARAON, M_FARAON, ESTILO_KEMET),
   nuevoTema('anubis', 'Anubis', 'Kemet', '#10171e', 'Anubis: el dios chacal junto a la balanza del juicio.',
-    paletaKemet('Anubis', 'anubis'), ANUBIS, M_ANUBIS),
+    paletaKemet('Anubis', 'anubis'), ANUBIS, M_ANUBIS, ESTILO_KEMET),
   nuevoTema('jeroglificos', 'Jeroglíficos', 'Kemet', '#17130e', 'Jeroglíficos: una sala de columnas grabadas, con un haz de sol.',
-    paletaKemet('Jeroglíficos', 'jeroglificos'), JEROGLIFICOS, M_JEROGLIFICOS),
+    paletaKemet('Jeroglíficos', 'jeroglificos'), JEROGLIFICOS, M_JEROGLIFICOS, ESTILO_KEMET),
   nuevoTema('abeto', 'Abeto', 'Nochebuena', '#10211b', 'Abeto: un árbol de Navidad con sus luces, su estrella y los regalos en la nieve.',
     paletaNochebuena('Abeto', 'abeto', GRIS_ABETO), ABETO, M_ABETO),
   nuevoTema('aldea', 'Aldea', 'Nochebuena', '#111d30', 'Aldea: un pueblo nevado de casas de madera, con humo en las chimeneas.',
