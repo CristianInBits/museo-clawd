@@ -5,12 +5,12 @@ Mod de Claude Code con veintiocho temas para la aplicación de escritorio. Cada 
 Es un proyecto de la comunidad, sin relación con Anthropic. Clawd es la mascota de Claude.
 
 <p align="center">
-  <img src="imagenes/ventana-anillos.png" width="820" alt="La aplicación de escritorio de Claude con el tema Anillos: un planeta gigante con anillos a la derecha, estrellas sobre un fondo casi negro y, por encima, una pregunta en una placa de nave y su respuesta en un panel con una hilera de planetas en el borde">
+  <img src="imagenes/ventana-anillos.png" width="820" alt="La aplicación de escritorio de Claude con el tema Anillos: un planeta gigante con anillos a la derecha, estrellas sobre un fondo casi negro y, por encima, una pregunta en una placa de color arena y su respuesta en un panel negro medio transparente, con un planeta pequeño junto al título">
 </p>
 
 ## 🎨 Los temas
 
-Están en nueve salas: Neón nocturno, Aurora, Bushidō, Espacio profundo, Valhalla, Olimpo, Esparta, Kemet y Nochebuena. Todos son para el modo oscuro y dejan despejado el centro de la escena, que es donde va la conversación. También dan estilo a los mensajes: los tuyos van en un rótulo de neón en Neón nocturno, en una placa de hielo en Aurora, en una hoja de pergamino en Bushidō, en una placa de nave en Espacio profundo, en una tabla de madera en Valhalla, en una placa de mármol en Olimpo, en una de bronce en Esparta, en un cartucho de papiro en Kemet y en papel de regalo en Nochebuena.
+Están en nueve salas: Neón nocturno, Aurora, Bushidō, Espacio profundo, Valhalla, Olimpo, Esparta, Kemet y Nochebuena. Todos son para el modo oscuro y dejan despejado el centro de la escena, que es donde va la conversación. También dan estilo a los mensajes: los tuyos van en un rótulo de neón en Neón nocturno, en una placa de hielo en Aurora, en una hoja de pergamino en Bushidō, en una placa de color arena en Espacio profundo, en una tabla de madera en Valhalla, en una placa de mármol en Olimpo, en una de bronce en Esparta, en un cartucho de papiro en Kemet y en papel de regalo en Nochebuena.
 
 <p align="center">
   <img src="imagenes/temas.png" width="820" alt="Las escenas de los veintiocho temas, una fila por sala: Circuito, Horizonte y Constelación en Neón nocturno; Boreal, Austral y Bruma en Aurora; Ronin, Katana y Fortaleza en Bushidō; Singularidad, Anillos y Teselado en Espacio profundo; Drakkar, Jarl, Yggdrasil y Thor en Valhalla; Santuario, Zeus y Oráculo en Olimpo; Hoplita, Falange y Termópilas en Esparta; Faraón, Anubis y Jeroglíficos en Kemet; y Abeto, Aldea y Trineo en Nochebuena">
