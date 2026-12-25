@@ -961,80 +961,56 @@ const ESTILO_BRUMA = estiloAurora({
   panel: '#081428', fila: '#0d1d38', borde: '#2a4a70', texto: '#a8bfd6',
 })
 
-// Los mensajes de Espacio profundo, con los colores de cada tema. Los de la persona van en una
-// placa de nave de metal negro cálido, con dos esquinas cortadas, un filo de luz que se afina
-// por arriba y por la izquierda, y un piloto encendido. Las respuestas, en un panel casi negro
-// con una estrella arriba a la izquierda y, por su eje, tres planetas en sus órbitas, que se
-// repiten a lo alto. El del anillo va centrado, y así una respuesta de una línea enseña uno
-// entero. Los fondos van opacos del todo, porque la luz es tan clara como las letras.
-// El tramo de la placa que se estira mide solo 8 de alto, como en un mensaje de una línea: con
-// 56, la aplicación lo aplastaba y dejaba ver una cuña de la esquina cortada.
-const PLACA = 'M14 1.5H91A3.5 3.5 0 0 1 94.5 5V34L82 46.5H5A3.5 3.5 0 0 1 1.5 43V14Z'
-const orbita = (y: number) => `M2 ${y - 2.4}Q9 ${y + 2.4} 16 ${y - 2.4}`
-const sombra = (y: number, r: number) => `M${9 - r} ${y}a${r} ${r} 0 0 0 ${2 * r} 0Z`
-type Astros = { luz: Hex; cerca: Hex; anillado: Hex; lejos: Hex }
-function estiloEspacio(a: Astros): ThemeStyle {
+// Los mensajes de Espacio profundo, con la luz de cada tema. Los de la persona van en una placa
+// de arena clara, del color de los planetas, lisa, con dos esquinas cortadas y letra oscura. Las
+// respuestas, en un panel negro medio transparente de esquinas redondas, con un solo planeta con
+// anillo, también de arena, a la altura de la primera línea. Encima de una escena, la aplicación pinta siempre
+// `backgroundColor` debajo de las palabras, y descarta el estilo si ese color es menos opaco que
+// la mitad. Ese recuadro ocupa el texto y 4 puntos más por cada lado, así que el dibujo de las
+// respuestas es solo el marco que falta alrededor, con el hueco del recuadro: si cambia un
+// relleno, cambia el hueco. Los dibujos miden solo 48 de alto, como un mensaje de una línea: con
+// 96, la aplicación aplastaba el tramo que se estira y dejaba ver una cuña de la esquina cortada.
+const ARENA = '#d3c7a6'
+function estiloEspacio(luz: Hex): ThemeStyle {
   return {
-    Heading: { color: a.luz, fontFamily: ['sans'], fontWeight: 'semibold', letterSpacing: 0.8 },
+    Heading: { color: luz, fontFamily: ['sans'], fontWeight: 'semibold', letterSpacing: 0.8 },
     UserMessage: {
-      color: '#f6f0e6',
-      backgroundColor: '#1d1915',
+      color: '#1d1915',
+      backgroundColor: ARENA,
       fill: {
         vector: {
           viewBox: [96, 48],
           slice: [20, 20, 20, 20],
-          paths: [
-            { d: PLACA, color: '#1d1915' },
-            { d: 'M14 6H90V32L80 42H6V16Z', strokeWidth: 0.8, color: '#322b23' },
-            { d: PLACA, strokeWidth: 1.2, color: '#6e5a3c' },
-            { d: 'M1.5 32V14L14 1.5H80', strokeWidth: 6, color: `${a.luz}20` },
-            { d: 'M0.8 32L0.6 13.6L13.6 0.6L80 0.8V2L14.4 3L3 14.4L2 32Z', color: a.luz },
-            { d: punto(88, 8.5, 3.6), color: `${a.luz}38` },
-            { d: punto(88, 8.5, 1.5), color: a.luz },
-            { d: 'M9 38.5H11V40H9ZM13 38.5H15V40H13ZM17 38.5H19V40H17Z', color: '#6e5a3c' },
-          ],
+          paths: [{ d: 'M14 0H88A8 8 0 0 1 96 8V34L82 48H8A8 8 0 0 1 0 40V14Z', color: ARENA }],
         },
       },
-      paddingY: 14,
-      paddingX: 24,
+      paddingY: 12,
+      paddingX: 20,
     },
     AssistantMessage: {
-      backgroundColor: '#08080b',
+      backgroundColor: '#08080b80',
       fill: {
         vector: {
-          viewBox: 96,
-          slice: [18, 8, 18, 19],
-          repeat: true,
+          viewBox: [96, 48],
+          slice: [29, 16, 14, 36],
           paths: [
-            { d: 'M0 0H96V96H0Z', color: '#08080b' },
-            { d: 'M18 0H18.8V96H18Z', color: '#2c2822' },
-            { d: 'M8.7 12H9.3V86H8.7Z', color: '#4a4236' },
-            { d: orbita(28) + orbita(48) + orbita(68), strokeWidth: 0.7, color: '#6b6050' },
-            { d: [[3.5, 21], [14.5, 36], [4, 40], [14, 58], [3.2, 62], [14.8, 75], [4, 84], [14.5, 90]].map(([x, y]) => punto(x!, y!, 0.55)).join(''), color: '#bcd0ffa0' },
-            { d: punto(9, 28, 2.3), color: a.cerca },
-            { d: 'M2.46 49.87A6.8 1.9 -16 0 1 15.54 46.13', strokeWidth: 1, color: '#8d7d63' },
-            { d: punto(9, 48, 4.2), color: a.anillado },
-            { d: punto(9, 68, 2.9), color: a.lejos },
-            { d: sombra(28, 2.3) + sombra(48, 4.2) + sombra(68, 2.9), color: '#00000078' },
-            { d: 'M2.46 49.87A6.8 1.9 -16 0 0 15.54 46.13', strokeWidth: 1.1, color: '#f0dcb4' },
-            { d: punto(9, 8, 7), color: `${a.luz}20` },
-            { d: punto(9, 8, 4.6), color: `${a.luz}48` },
-            { d: punto(9, 8, 2.8), color: a.luz },
-            { d: punto(9, 8, 1.4), color: '#ffffff' },
-            { d: punto(9, 87.5, 1.5), color: '#948c80' },
+            { d: 'M14 0H82A14 14 0 0 1 96 14V34A14 14 0 0 1 82 48H14A14 14 0 0 1 0 34V14A14 14 0 0 1 14 0ZM32 7V41H84V7Z', color: '#08080b80' },
+            { d: 'M4.35 25.61A9 2.5 -16 0 1 21.65 20.39', strokeWidth: 1.2, color: '#93866a' },
+            { d: punto(13, 23, 5.2), color: ARENA },
+            { d: 'M4.35 25.61A9 2.5 -16 0 0 21.65 20.39', strokeWidth: 1.4, color: '#93866a' },
           ],
         },
       },
-      paddingY: 10,
-      paddingLeft: 33,
+      paddingY: 11,
+      paddingLeft: 36,
       paddingRight: 16,
     },
     ToolUse: { color: '#c4bcae', backgroundColor: '#111118', borderColor: '#4a4032', radius: 2, paddingX: 10 },
   }
 }
-const ESTILO_SINGULARIDAD = estiloEspacio({ luz: '#ffcf8a', cerca: '#8fb8ff', anillado: '#ff9a4a', lejos: '#d8bf96' })
-const ESTILO_ANILLOS = estiloEspacio({ luz: '#f3e2c0', cerca: '#8fb8ff', anillado: '#d8bf96', lejos: '#c98a5e' })
-const ESTILO_TESELADO = estiloEspacio({ luz: '#ffb866', cerca: '#ffe2b8', anillado: '#ff9a4a', lejos: '#a88f6c' })
+const ESTILO_SINGULARIDAD = estiloEspacio('#ffcf8a')
+const ESTILO_ANILLOS = estiloEspacio('#f3e2c0')
+const ESTILO_TESELADO = estiloEspacio('#ffb866')
 
 // --- La tabla ---------------------------------------------------------------------
 
