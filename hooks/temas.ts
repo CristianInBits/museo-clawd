@@ -739,16 +739,24 @@ const ESTILO_KEMET: ThemeStyle = {
 }
 
 // Los mensajes de Nochebuena. Los de la persona van en papel de regalo oscuro, para que se lean
-// los enlaces, que la aplicación pinta claros, con un pespunte y una cinta roja con su lazo. Las respuestas, en un panel con una
-// guirnalda de luces a la izquierda, que baja de una estrella y acaba en una bola. El panel
-// es verde abeto en Abeto y azul noche en Aldea y Trineo, y va opaco del todo: las luces son
-// claras como las letras, así que la aplicación pinta el color de fondo otra vez debajo de
-// las palabras, y con un panel transparente se vería el parche.
+// los enlaces, que la aplicación pinta claros, con un pespunte y una cinta roja con su lazo. Las respuestas, en un panel medio
+// transparente de esquinas redondas, con una guirnalda de luces a la izquierda, que baja de una
+// estrella y acaba en una bola, todo al 70 % para que no distraiga. El panel es verde abeto en
+// Abeto y azul noche en Aldea y Trineo. Como en Espacio profundo, donde está explicado, es un
+// marco con el hueco del recuadro que la aplicación pinta debajo de las palabras: si cambia un
+// relleno, cambia el hueco. El dibujo mide 256 de ancho para que el borde de arriba y el de
+// abajo se repitan lo menos posible.
 const LUCES = ([['#f1c88b', 12.8, 26], ['#d9535a', 5.2, 48], ['#edf2ee', 12.8, 70]] as const).flatMap(([color, x, y]) => [
-  { d: punto(x, y, 4.6), color: `${color}38` as const },
-  { d: punto(x, y, 2.3), color },
+  { d: punto(x, y, 4.6), color: `${color}27` as const },
+  { d: punto(x, y, 2.3), color: `${color}b3` as const },
 ])
 const PESPUNTE = [...Array(9)].map((_, i) => (i < 7 ? `M${33.5 + 8 * i} 5h5M${33.5 + 8 * i} 91h5` : '') + `M91 ${13.5 + 8 * i}v5`).join('')
+// El lazo, de fuera adentro: las dos puntas en pico, las dos lazadas, el hueco que se ve dentro
+// de cada una y el nudo. Un borde del color del papel lo separa de la cinta.
+const PUNTAS = 'M14.6 14.6C13.2 18.6 10.6 21.8 6.8 24.2L10.8 24.4L12 27.2C14.8 24 16.2 20 16.8 15.4Z' + 'M17.4 14.6C18.8 18.6 21.4 21.8 25.2 24.2L21.2 24.4L20 27.2C17.2 24 15.8 20 15.2 15.4Z'
+const LAZADAS = 'M15.4 11C12.4 7 7.4 3.8 4.4 5C1.4 6.4 1.6 15.6 4 17.6C6.8 19.4 12.4 17.4 15.4 14.6Z' + 'M16.6 11C19.6 7 24.6 3.8 27.6 5C30.6 6.4 30.4 15.6 28 17.6C25.2 19.4 19.6 17.4 16.6 14.6Z'
+const PLIEGUES = 'M13.4 12.6C10.6 10 7.6 8.4 6 9C4.8 9.8 4.8 13.6 6 14.6C7.8 15.4 10.8 14.4 13.4 12.6Z' + 'M18.6 12.6C21.4 10 24.4 8.4 26 9C27.2 9.8 27.2 13.6 26 14.6C24.2 15.4 21.2 14.4 18.6 12.6Z'
+const NUDO = 'M14.8 9.8H17.2A1.6 1.6 0 0 1 18.8 11.4V14.2A1.6 1.6 0 0 1 17.2 15.8H14.8A1.6 1.6 0 0 1 13.2 14.2V11.4A1.6 1.6 0 0 1 14.8 9.8Z'
 type Hex = `#${string}`
 function estiloNochebuena(panel: Hex, fila: Hex, borde: Hex, texto: Hex): ThemeStyle {
   return {
@@ -766,11 +774,13 @@ function estiloNochebuena(panel: Hex, fila: Hex, borde: Hex, texto: Hex): ThemeS
             { d: PESPUNTE, strokeWidth: 1.2, color: '#9a7040' },
             { d: 'M12 1H20V95H12Z', color: '#b83b42' },
             { d: 'M13.4 1H14.4V95H13.4ZM17.6 1H18.6V95H17.6Z', color: '#c9565c' },
-            { d: 'M15 16L7.5 25.5L11.5 25L12.5 27.5L18 17Z', color: '#a5323a' },
-            { d: 'M17 16L24.5 25.5L20.5 25L19.5 27.5L14 17Z', color: '#a5323a' },
-            { d: 'M16 16C11 7 2.6 6 3 12C3.4 18 10 18.4 16 16Z', color: '#c8474e' },
-            { d: 'M16 16C21 7 29.4 6 29 12C28.6 18 22 18.4 16 16Z', color: '#c8474e' },
-            { d: 'M13.4 12.8H18.6V18.6H13.4Z', color: '#8f2a33' },
+            { d: PUNTAS, strokeWidth: 1.6, color: '#432e20' },
+            { d: PUNTAS, color: '#a5323a' },
+            { d: LAZADAS, strokeWidth: 1.6, color: '#432e20' },
+            { d: LAZADAS, color: '#c8474e' },
+            { d: PLIEGUES, color: '#8f2a33' },
+            { d: NUDO, strokeWidth: 1.2, color: '#432e20' },
+            { d: NUDO, color: '#d9656b' },
           ],
         },
       },
@@ -782,17 +792,17 @@ function estiloNochebuena(panel: Hex, fila: Hex, borde: Hex, texto: Hex): ThemeS
       backgroundColor: panel,
       fill: {
         vector: {
-          viewBox: 96,
-          slice: [16, 8, 16, 20],
+          viewBox: [256, 96],
+          slice: [16, 16, 16, 30],
           repeat: true,
           paths: [
-            { d: 'M0 0H96V96H0Z', color: panel },
-            { d: 'M9 12V16C9 21 12.8 21 12.8 26C12.8 36 5.2 38 5.2 48C5.2 58 12.8 60 12.8 70C12.8 75 9 75 9 80V84', strokeWidth: 1.2, color: '#3f7d62' },
+            { d: 'M14 0H242A14 14 0 0 1 256 14V82A14 14 0 0 1 242 96H14A14 14 0 0 1 0 82V14A14 14 0 0 1 14 0ZM26 6V90H244V6Z', color: panel },
+            { d: 'M9 12V16C9 21 12.8 21 12.8 26C12.8 36 5.2 38 5.2 48C5.2 58 12.8 60 12.8 70C12.8 75 9 75 9 80V84', strokeWidth: 1.2, color: '#3f7d62b3' },
             ...LUCES,
-            { d: 'M9 2L10.4 6.1L14.7 6.1L11.3 8.7L12.5 12.9L9 10.4L5.5 12.9L6.7 8.7L3.3 6.1L7.6 6.1Z', color: '#e3b76a' },
-            { d: 'M7.6 82H10.4V84.4H7.6Z', color: '#e3b76a' },
-            { d: punto(9, 88.4, 4.4), color: '#b83b42' },
-            { d: punto(7.6, 87, 1.2), color: '#e08a8e' },
+            { d: 'M9 2L10.4 6.1L14.7 6.1L11.3 8.7L12.5 12.9L9 10.4L5.5 12.9L6.7 8.7L3.3 6.1L7.6 6.1Z', color: '#e3b76ab3' },
+            { d: 'M7.6 82H10.4V84.4H7.6Z', color: '#e3b76ab3' },
+            { d: punto(9, 88.4, 4.4), color: '#b83b42b3' },
+            { d: punto(7.6, 87, 1.2), color: '#e08a8eb3' },
           ],
         },
       },
@@ -803,8 +813,8 @@ function estiloNochebuena(panel: Hex, fila: Hex, borde: Hex, texto: Hex): ThemeS
     ToolUse: { color: texto, backgroundColor: fila, borderColor: borde, radius: 2, paddingX: 10 },
   }
 }
-const ESTILO_ABETO = estiloNochebuena('#10211b', '#172c25', '#2d5345', '#bccbc3')
-const ESTILO_NOCHE = estiloNochebuena('#101a2b', '#172439', '#35496b', '#bac4d0')
+const ESTILO_ABETO = estiloNochebuena('#07120e80', '#172c25', '#2d5345', '#bccbc3')
+const ESTILO_NOCHE = estiloNochebuena('#080e1980', '#172439', '#35496b', '#bac4d0')
 
 // La paleta de Nochebuena, solo de noche, con el texto blanco nieve: el gris va teñido de
 // verde abeto en Abeto y de azul noche en Aldea y Trineo. El acento es el verde abeto; el
