@@ -688,51 +688,43 @@ function paletaKemet(nombre: string, id: string) {
     { accent: '#3cb8ae', danger: '#e0603c', success: '#8fca7a', warning: '#e3b44f', pro: '#7f9fe6' })
 }
 
-// Los mensajes de Kemet. Los de la persona van en un cartucho, el anillo que rodeaba los
-// nombres de los reyes: papiro con tinta oscura, un anillo de lapislázuli con su hilo de oro
-// y la barra del nudo a la derecha. Las respuestas, en un panel de piedra oscura casi opaco
-// con la cenefa de bloques de las tumbas a la izquierda, que se repite a lo alto con
-// `repeat`. El oro de la cenefa va apagado para que el texto claro contraste con él: si no,
-// la aplicación pintaría el color de fondo otra vez debajo de las palabras.
-// Cinco bloques de 16 puntos: uno en cada esquina y tres en medio, los que se repiten.
-const BLOQUES = (['#1f5c8f', '#1c807c', '#b4492f'] as const).map((color, i) => ({
-  d: [i, i + 3].filter(n => n < 5).map(n => `M2 ${16 * n + 2}H8V${16 * n + 14}H2Z`).join(''),
-  color,
-}))
+// Los mensajes de Kemet. Los de la persona van en una placa lisa de lapislázuli. Las respuestas,
+// en un panel medio transparente de esquinas redondas, con un anj de oro, la cruz de la vida, a
+// la altura de la primera línea. Como en Espacio profundo, donde está explicado, el panel es un
+// marco con el hueco del recuadro que la aplicación pinta debajo de las palabras: si cambia un
+// relleno, cambia el hueco. Los cortes de arriba y de abajo suman 43, lo que mide una respuesta
+// de una línea: si suman más, el dibujo se encoge y asoma una rayita junto al hueco.
 const ESTILO_KEMET: ThemeStyle = {
   Heading: { fontFamily: ['serif'], fontWeight: 'semibold', letterSpacing: 0.8 },
   UserMessage: {
-    color: '#17130e',
-    backgroundColor: '#dac598',
+    color: '#ffffff',
+    backgroundColor: '#1f4a73',
     fill: {
       vector: {
-        viewBox: 96,
-        slice: [20, 26, 20, 20],
+        viewBox: [96, 48],
+        slice: [20, 20, 20, 20],
+        paths: [{ d: 'M8 0H88A8 8 0 0 1 96 8V40A8 8 0 0 1 88 48H8A8 8 0 0 1 0 40V8A8 8 0 0 1 8 0Z', color: '#1f4a73' }],
+      },
+    },
+    paddingY: 12,
+    paddingX: 20,
+  },
+  AssistantMessage: {
+    backgroundColor: '#0a0f1480',
+    fill: {
+      vector: {
+        viewBox: [96, 48],
+        slice: [29, 16, 14, 36],
         paths: [
-          { d: 'M18 1.5H70A16 16 0 0 1 86 17.5V78.5A16 16 0 0 1 70 94.5H18A16 16 0 0 1 2 78.5V17.5A16 16 0 0 1 18 1.5Z', color: '#dac598' },
-          { d: 'M18 1.5H70A16 16 0 0 1 86 17.5V78.5A16 16 0 0 1 70 94.5H18A16 16 0 0 1 2 78.5V17.5A16 16 0 0 1 18 1.5Z', strokeWidth: 3, color: '#1f5c8f' },
-          { d: 'M18 5H70A12.5 12.5 0 0 1 82.5 17.5V78.5A12.5 12.5 0 0 1 70 91H18A12.5 12.5 0 0 1 5.5 78.5V17.5A12.5 12.5 0 0 1 18 5Z', strokeWidth: 1, color: '#a67c2e' },
-          { d: 'M87.5 2H92.5V94H87.5Z', color: '#1f5c8f' },
+          { d: 'M14 0H82A14 14 0 0 1 96 14V34A14 14 0 0 1 82 48H14A14 14 0 0 1 0 34V14A14 14 0 0 1 14 0ZM32 7V41H84V7Z', color: '#0a0f1480' },
+          { d: 'M8.8 16a4.2 4.9 0 1 0 8.4 0a4.2 4.9 0 1 0 -8.4 0ZM10.9 15.8a2.1 2.8 0 1 0 4.2 0a2.1 2.8 0 1 0 -4.2 0Z', color: '#c79a4b' },
+          { d: 'M7 20.3L12.4 21H13.6L19 20.3V23.9L13.6 23.2H12.4L7 23.9Z', color: '#c79a4b' },
+          { d: 'M12.1 20.5H13.9L14.7 28.8H11.3Z', color: '#c79a4b' },
         ],
       },
     },
-    paddingTop: 13,
-    paddingBottom: 13,
-    paddingLeft: 20,
-    paddingRight: 32,
-  },
-  AssistantMessage: {
-    backgroundColor: '#0f161df0',
-    fill: {
-      vector: {
-        viewBox: [96, 80],
-        slice: [16, 8, 16, 12],
-        repeat: true,
-        paths: [{ d: 'M0 0H96V80H0Z', color: '#0f161df0' }, { d: 'M0 0H1V80H0ZM9 0H10V80H9Z', color: '#94702f' }, ...BLOQUES],
-      },
-    },
-    paddingY: 10,
-    paddingLeft: 24,
+    paddingY: 11,
+    paddingLeft: 36,
     paddingRight: 16,
   },
   ToolUse: { color: '#c7b896', backgroundColor: '#141d27', borderColor: '#4a4029', radius: 2, paddingX: 10 },
